@@ -14,9 +14,9 @@
 // =============================================================================
 
 const CARD_TAG = 'lovelace-3d-printer-card';
-const CARD_VERSION = '3.1.0';
+const CARD_VERSION = '3.1.1';
 
-// ── Default entity mappings (fallback when the mapping file can't load) ──────
+// ── Default entity mappings (English; also the fallback for other languages) ─
 const DEFAULT_MAPPINGS = {
   sensor: [
     ['status', ['current_print_state']],
@@ -60,6 +60,240 @@ const DEFAULT_MAPPINGS = {
     ['klipper_restart', ['restart_klipper']],
   ],
   camera: [['thumbnail', ['thumbnail']]],
+};
+
+// Mappings shipped inside the card, so a Marketplace install (which copies only
+// this file) needs nothing else. German Moonraker/Klipper names, and German
+// BambuLab (ha-bambulab) names.
+const BUILTIN_MAPPINGS = {
+  de_generic: {
+    sensor: [
+      ["status", ["current_print_state"]],
+      ["printer_state", ["printer_state"]],
+      ["progress", ["progress"]],
+      ["duration", ["print_duration"]],
+      ["eta", ["verbleibende_zeit"]],
+      ["filename", ["filename"]],
+      ["current_layer", ["current_layer"]],
+      ["total_layers", ["total_layer", "total_layers"]],
+      ["filament_used", ["filament_used"]],
+      ["current_print_message", ["current_print_message"]],
+      ["current_display_message", ["current_display_message"]],
+      ["hotend", ["extruder_temperature", "extruder_temp"]],
+      ["bed", ["bed_temperature", "bed_temp"]],
+      ["position_x", ["toolhead_position_x"]],
+      ["position_y", ["toolhead_position_y"]],
+      ["position_z", ["toolhead_position_z"]],
+      ["object_height", ["object_height"]]
+    ],
+    number: [
+      ["hotend_target", ["extruder_target"]],
+      ["bed_target", ["bed_target"]],
+      ["chamber_target", ["heater_chamber_target"]],
+      ["speed_factor", ["speed_factor"]],
+      ["flow_factor", ["flow_factor"]]
+    ],
+    button: [
+      ["cancel", ["cancel_print"]],
+      ["pause", ["pause_print"]],
+      ["resume", ["resume_print"]],
+      ["emergency", ["emergency_stop"]],
+      ["home_all", ["home_all_axes"]],
+      ["home_x", ["home_x_axis"]],
+      ["home_y", ["home_y_axis"]],
+      ["home_z", ["home_z_axis"]],
+      ["fw_restart", ["firmware_restart"]],
+      ["host_restart", ["host_restart"]],
+      ["server_restart", ["server_restart"]],
+      ["host_shutdown", ["host_shutdown"]],
+      ["klipper_restart", ["restart_klipper"]]
+    ],
+    camera: [["thumbnail", ["thumbnail"]]],
+    ui: {
+      eta: "ETA",
+      elapsed: "Verstrichen",
+      file: "Datei",
+      progress: "Fortschritt",
+      hotend: "Hotend",
+      bed: "Bett",
+      speed: "Geschwindigkeit",
+      flow: "Fluss",
+      pause: "Pause",
+      resume: "Fortsetzen",
+      cancel: "Abbrechen",
+      macros: "Makros",
+      move: "Bewegen",
+      misc: "Sonstiges",
+      more: "Mehr",
+      movement: "Bewegung",
+      system: "System",
+      temperatures: "Temperaturen",
+      fans_outputs: "Lüfter & Ausgänge",
+      klipper_control: "Klipper-Steuerung",
+      service_control: "Dienst-Steuerung",
+      host_control: "Host-Steuerung",
+      restart_klipper: "Klipper neu starten",
+      firmware_restart: "Firmware neu starten",
+      server_restart: "Server neu starten",
+      host_restart: "Host neu starten",
+      host_shutdown: "Host herunterfahren",
+      reboot_host: "Host neu starten",
+      shutdown_host: "Host herunterfahren",
+      cameras: "Kameras",
+      camera_fallback: "Kamera",
+      home_all: "Alle",
+      printer: "Drucker",
+      tune: "Feineinstellung",
+      left: "Verbleibend",
+      done_at: "Fertig um",
+      layer: "Schicht",
+      filament_used: "Filament verbraucht",
+      tap_heater: "Heizung antippen zum Einstellen",
+      drag_to_change: "Zum Ändern ziehen",
+      target: "Ziel",
+      off: "Aus",
+      turn_on: "Einschalten",
+      powered_off: "Ausgeschaltet",
+      plug_off: "Die Steckdose ist aus.",
+      offline: "Nicht erreichbar",
+      offline_msg: "Der Drucker ist nicht erreichbar. Die Steuerung kommt zurück, sobald er wieder verbunden ist.",
+      prints: "Drucke",
+      print_time: "Druckzeit",
+      filament: "Filament",
+      full_controls: "Alle Steuerungen",
+      tap_again: "Nochmal tippen",
+      estop: "Not-Aus (zweimal tippen)",
+      estop_armed: "Nochmal tippen, um den Drucker sofort zu stoppen",
+      step: "Schritt",
+      home: "Referenzfahrt",
+      st_printing: "Druckt",
+      st_paused: "Pausiert",
+      st_standby: "Bereit",
+      st_ready: "Bereit",
+      st_idle: "Leerlauf",
+      st_complete: "Fertig",
+      st_cancelled: "Abgebrochen",
+      st_error: "Fehler",
+      st_shutdown: "Heruntergefahren",
+      st_startup: "Startet",
+      st_off: "Aus",
+      st_offline: "Offline"
+    }
+  },
+  de_bambu_generic: {
+    sensor: [
+      ["status", ["druckstatus", "aktuelle_arbeitsschritt", "current_print_state"]],
+      ["printer_state", ["druckstatus", "printer_state"]],
+      ["progress", ["druckfortschritt", "progress"]],
+      ["duration", ["druckdauer", "print_duration"]],
+      ["eta", ["verbleibende_zeit", "print_time_left", "print_eta"]],
+      ["filename", ["gcode_dateiname", "name_der_aufgabe", "filename"]],
+      ["current_layer", ["aktuelle_schicht", "current_layer"]],
+      ["total_layers", ["gesamtzahl_der_schichten", "total_layer", "total_layers"]],
+      ["filament_used", ["drucklaenge", "aktiver_slot", "filament_used"]],
+      ["current_print_message", ["current_print_message"]],
+      ["current_display_message", ["current_display_message"]],
+      ["hotend", ["temperatur_der_duese", "temperatur_der_duese_0", "temperatur_der_duse", "extruder_temperature", "extruder_temp"]],
+      ["bed", ["druckbetttemperatur", "bed_temperature", "bed_temp"]],
+      ["position_x", ["toolhead_position_x"]],
+      ["position_y", ["toolhead_position_y"]],
+      ["position_z", ["toolhead_position_z"]],
+      ["object_height", ["object_height"]]
+    ],
+    number: [
+      ["hotend_target", ["zieltemperatur_der_duese", "zieltemperatur_der_duese_0", "zieltemperatur_der_duse", "extruder_target"]],
+      ["bed_target", ["zieltemperatur_des_druckbett", "zieltemperatur_vom_druckbett", "bed_target"]],
+      ["chamber_target", ["heater_chamber_target"]],
+      ["speed_factor", ["geschwindigkeitsprofil", "speed_factor"]],
+      ["flow_factor", ["flow_factor"]]
+    ],
+    button: [
+      ["cancel", ["abbrechen", "cancel_print"]],
+      ["pause", ["pause", "pause_print"]],
+      ["resume", ["fortsetzen", "resume_print"]],
+      ["emergency", ["emergency_stop"]],
+      ["home_all", ["home_all_axes"]],
+      ["home_x", ["home_x_axis"]],
+      ["home_y", ["home_y_axis"]],
+      ["home_z", ["home_z_axis"]],
+      ["fw_restart", ["firmware_restart"]],
+      ["host_restart", ["host_restart"]],
+      ["server_restart", ["server_restart"]],
+      ["host_shutdown", ["host_shutdown"]],
+      ["klipper_restart", ["restart_klipper"]]
+    ],
+    camera: [["thumbnail", ["thumbnail", "titelbild"]]],
+    ui: {
+      eta: "ETA",
+      elapsed: "Verstrichen",
+      file: "Datei",
+      progress: "Fortschritt",
+      hotend: "Hotend",
+      bed: "Bett",
+      speed: "Geschwindigkeit",
+      flow: "Fluss",
+      pause: "Pause",
+      resume: "Fortsetzen",
+      cancel: "Abbrechen",
+      macros: "Makros",
+      move: "Bewegen",
+      misc: "Sonstiges",
+      more: "Mehr",
+      movement: "Bewegung",
+      system: "System",
+      temperatures: "Temperaturen",
+      fans_outputs: "Lüfter & Ausgänge",
+      klipper_control: "Klipper-Steuerung",
+      service_control: "Dienst-Steuerung",
+      host_control: "Host-Steuerung",
+      restart_klipper: "Klipper neu starten",
+      firmware_restart: "Firmware neu starten",
+      server_restart: "Server neu starten",
+      host_restart: "Host neu starten",
+      host_shutdown: "Host herunterfahren",
+      reboot_host: "Host neu starten",
+      shutdown_host: "Host herunterfahren",
+      cameras: "Kameras",
+      camera_fallback: "Kamera",
+      home_all: "Alle",
+      printer: "Drucker",
+      tune: "Feineinstellung",
+      left: "Verbleibend",
+      done_at: "Fertig um",
+      layer: "Schicht",
+      filament_used: "Filament verbraucht",
+      tap_heater: "Heizung antippen zum Einstellen",
+      drag_to_change: "Zum Ändern ziehen",
+      target: "Ziel",
+      off: "Aus",
+      turn_on: "Einschalten",
+      powered_off: "Ausgeschaltet",
+      plug_off: "Die Steckdose ist aus.",
+      offline: "Nicht erreichbar",
+      offline_msg: "Der Drucker ist nicht erreichbar. Die Steuerung kommt zurück, sobald er wieder verbunden ist.",
+      prints: "Drucke",
+      print_time: "Druckzeit",
+      filament: "Filament",
+      full_controls: "Alle Steuerungen",
+      tap_again: "Nochmal tippen",
+      estop: "Not-Aus (zweimal tippen)",
+      estop_armed: "Nochmal tippen, um den Drucker sofort zu stoppen",
+      step: "Schritt",
+      home: "Referenzfahrt",
+      st_printing: "Druckt",
+      st_paused: "Pausiert",
+      st_standby: "Bereit",
+      st_ready: "Bereit",
+      st_idle: "Leerlauf",
+      st_complete: "Fertig",
+      st_cancelled: "Abgebrochen",
+      st_error: "Fehler",
+      st_shutdown: "Heruntergefahren",
+      st_startup: "Startet",
+      st_off: "Aus",
+      st_offline: "Offline"
+    }
+  },
 };
 
 // UI strings. A mapping file's `ui` block overrides these; missing keys fall back here.
@@ -465,19 +699,14 @@ class PrinterCard3D extends HTMLElement {
   }
 
   _loadEntityMappings(key) {
+    if (key === 'en_generic') return Promise.resolve(DEFAULT_MAPPINGS);
+    if (BUILTIN_MAPPINGS[key]) return Promise.resolve(BUILTIN_MAPPINGS[key]);
+    const lang = `${key.split('_')[0]}_generic`;
+    const fallback = () => BUILTIN_MAPPINGS[lang] || DEFAULT_MAPPINGS;
+    // Only a mapping named in the config is fetched: entities/<name>.js next to the card.
+    if (!this._config?.entity_mappings) return Promise.resolve(fallback());
     const url = new URL(`./entities/${key}.js`, import.meta.url).href;
-    return import(/* webpackIgnore: true */ url)
-      .then((m) => m.default)
-      .catch(() => this._loadEntityMappingsFallback(key));
-  }
-
-  _loadEntityMappingsFallback(key) {
-    const lang = key.split('_')[0];
-    const enUrl = new URL('./entities/en_generic.js', import.meta.url).href;
-    const en = () => import(/* webpackIgnore: true */ enUrl).then((m) => m.default).catch(() => DEFAULT_MAPPINGS);
-    if (lang === 'en') return en();
-    const langUrl = new URL(`./entities/${lang}_generic.js`, import.meta.url).href;
-    return import(/* webpackIgnore: true */ langUrl).then((m) => m.default).catch(en);
+    return import(/* webpackIgnore: true */ url).then((m) => m.default).catch(fallback);
   }
 
   _t(key) {

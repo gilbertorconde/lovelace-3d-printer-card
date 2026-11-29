@@ -60,14 +60,9 @@ The screenshots use sample data.
 
 ### Option B — Manual
 
-1. Download `lovelace-3d-printer-card.js` and the `entities/` folder from the [latest release](https://github.com/gilbertorconde/lovelace-3d-printer-card/releases/latest).
-2. Copy the card to `/config/www/lovelace-3d-printer-card/lovelace-3d-printer-card.js` and the `entities/` folder to `/config/www/lovelace-3d-printer-card/entities/`.
-3. In **Settings → Dashboards → Resources**, add each file as a resource (type: **JavaScript Module**). Click **Add resource**, enter the URL, then add the next:
-   - `/local/lovelace-3d-printer-card/lovelace-3d-printer-card.js` (the card)
-   - `/local/lovelace-3d-printer-card/entities/en_generic.js`
-   - `/local/lovelace-3d-printer-card/entities/de_generic.js`
-   - `/local/lovelace-3d-printer-card/entities/de_bambu_generic.js`
-   Add each entity mapping file you use; see the `entities/` folder for available options.
+1. Download `lovelace-3d-printer-card.js` from the [latest release](https://github.com/gilbertorconde/lovelace-3d-printer-card/releases/latest).
+2. Copy it to `/config/www/lovelace-3d-printer-card/lovelace-3d-printer-card.js`.
+3. In **Settings → Dashboards → Resources**, add `/local/lovelace-3d-printer-card/lovelace-3d-printer-card.js` as a **JavaScript Module**.
 
 ### Add the card to your dashboard
 
@@ -112,7 +107,9 @@ base_entity: x1c_myprinter
 entity_mappings: de_bambu_generic
 ```
 
-**Check the `entities/` folder** in the repo to see which mapping files are available (e.g. `en_generic.js`, `de_generic.js`, `de_bambu_generic.js`). Use the filename without `.js` as the value.
+The card has three mappings built in: `en_generic` (the default), `de_generic` and `de_bambu_generic`. Without `entity_mappings`, it picks the one for your Home Assistant language and falls back to English.
+
+For entity names of your own, write a mapping file in the same shape (an ES module whose `export default` has `sensor`, `number`, `button`, `camera` and an optional `ui` block), save it as `entities/<name>.js` next to the card, and set `entity_mappings: <name>`.
 
 **Compact glance card** (e.g. inside a room view), opening the full card in a dialog:
 
