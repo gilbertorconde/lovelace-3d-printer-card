@@ -312,6 +312,7 @@ The card relies on entity mapping files to discover printer entities and transla
 
 **3.2.0**
 - New: the browser or Android Back button closes the compact card's dialog instead of leaving the page behind it. A more-info dialog opened on top closes first.
+- Fixed: swiping to scroll over the speed, flow, fan and output sliders no longer changes them. Drag sideways or tap to set them.
 
 **3.1.0**
 - New: tap a reading to open Home Assistant's more-info dialog with its history graph: temperatures, progress, time left, finish time, elapsed time, layer, filament used, speed, flow, fans and outputs, toolhead position, and the lifetime totals. Works in the compact card and its dialog too; keyboard users can focus a reading and press Enter or Space.
