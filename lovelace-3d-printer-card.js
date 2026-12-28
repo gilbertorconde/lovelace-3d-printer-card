@@ -650,6 +650,47 @@ function skipStaleModalEntry() {
 window.addEventListener('popstate', skipStaleModalEntry);
 skipStaleModalEntry();
 
+// One gesture on a sideways slider that sits in a scrolling page. A finger only
+// takes hold once it has moved sideways; a vertical swipe scrolls (the slider
+// needs `touch-action: pan-y`) and changes nothing. A tap still sets the value,
+// on `click`, which browsers don't send when the touch just stopped a scroll.
+// A mouse takes hold at once. `end(false)` means the browser took the gesture.
+const SLOP = 8;   // px before a finger's direction counts
+function slideGesture(ev, el, { begin, apply, end }) {
+  const id = ev.pointerId, x0 = ev.clientX, y0 = ev.clientY;
+  let active = false;
+  const take = (e) => { active = true; el.setPointerCapture(id); begin(); apply(e); };
+  const done = () => {
+    el.removeEventListener('pointermove', move);
+    el.removeEventListener('pointerup', up);
+    el.removeEventListener('pointercancel', cancel);
+  };
+  const move = (e) => {
+    if (e.pointerId !== id) return;
+    if (active) { apply(e); return; }
+    const dx = Math.abs(e.clientX - x0), dy = Math.abs(e.clientY - y0);
+    if (Math.max(dx, dy) < SLOP) return;
+    if (dx > dy) take(e); else done();
+  };
+  const up = (e) => {
+    if (e.pointerId !== id) return;
+    done();
+    if (active) { end(true); return; }
+    const tap = (c) => { begin(); apply(c); end(true); };
+    el.addEventListener('click', tap, { once: true });
+    setTimeout(() => el.removeEventListener('click', tap), 400);
+  };
+  const cancel = (e) => {
+    if (e.pointerId !== id) return;
+    done();
+    if (active) end(false);
+  };
+  el.addEventListener('pointermove', move);
+  el.addEventListener('pointerup', up);
+  el.addEventListener('pointercancel', cancel);
+  if (ev.pointerType === 'mouse') { ev.preventDefault(); take(ev); }
+}
+
 class PrinterCard3D extends HTMLElement {
   constructor() {
     super();
@@ -1648,9 +1689,6 @@ class PrinterCard3D extends HTMLElement {
     if (!el || el.classList.contains('dis') || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
     const st = this._effectiveStatus();
     if (st === 'off' || st === 'offline') return;
-    ev.preventDefault();
-    el.setPointerCapture(ev.pointerId);
-    this._dragging = true;
     const min = Number(el.dataset.min), max = Number(el.dataset.max), step = Number(el.dataset.step) || 1;
     const unit = el.dataset.unit;
     const dv = el.parentElement.querySelector('.dv');
@@ -1666,19 +1704,16 @@ class PrinterCard3D extends HTMLElement {
       if (dv) dv.textContent = !(value > min) && el.dataset.drag === 'bars' ? this._t('off')
         : unit === '%' ? `${Math.round(value)}%` : max <= 1 || !unit ? `${Math.round(ff * 100)}%` : `${Math.round(value)}${unit}`;
     };
-    apply(ev);
-    const move = (e2) => apply(e2);
-    const up = () => {
-      el.removeEventListener('pointermove', move);
-      el.removeEventListener('pointerup', up);
-      el.removeEventListener('pointercancel', up);
+    const begin = () => { this._dragging = true; };
+    const end = (commit) => {
       this._dragging = false;
-      if (value != null) this._setNum(el.dataset.entity, value);
+      if (commit && value != null) this._setNum(el.dataset.entity, value);
+      if (!commit) {   // put back what the drag had drawn
+        for (const box of this._lastHtml.keys()) if (box.contains(el)) this._lastHtml.delete(box);
+      }
       this._render();
     };
-    el.addEventListener('pointermove', move);
-    el.addEventListener('pointerup', up);
-    el.addEventListener('pointercancel', up);
+    slideGesture(ev, el, { begin, apply, end });
   }
 
   // ── CSS ─────────────────────────────────────────────────────────────────────
@@ -1830,10 +1865,10 @@ button:disabled { cursor: default; opacity: .38; }
 .sl .h { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--text2); margin-bottom: 8px; }
 .sl .h span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sl .h b { color: var(--text); font-weight: 600; flex-shrink: 0; }
-.bars { display: flex; gap: 4px; align-items: flex-end; height: 30px; touch-action: none; cursor: pointer; }
+.bars { display: flex; gap: 4px; align-items: flex-end; height: 30px; touch-action: pan-y; cursor: pointer; }
 .bars span { flex: 1; border-radius: 5px; background: rgba(255,255,255,.07); pointer-events: none; }
 .bars span.on { background: var(--sc); }
-.track { height: 30px; border-radius: 10px; background: rgba(0,0,0,.3); position: relative; overflow: hidden; touch-action: none; cursor: pointer; }
+.track { height: 30px; border-radius: 10px; background: rgba(0,0,0,.3); position: relative; overflow: hidden; touch-action: pan-y; cursor: pointer; }
 .track i { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--sc) 35%, transparent); border-right: 3px solid var(--sc); pointer-events: none; }
 .track .mid { position: absolute; top: 6px; bottom: 6px; width: 1px; background: rgba(255,255,255,.25); pointer-events: none; }
 .bars.dis, .track.dis { opacity: .35; cursor: default; }
